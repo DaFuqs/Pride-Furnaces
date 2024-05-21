@@ -1,22 +1,22 @@
 package de.dafuqs.pridefurnaces;
 
+import com.mojang.datafixers.types.*;
 import com.mojang.logging.LogUtils;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
+import net.minecraft.block.*;
 import net.minecraft.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.block.entity.BlockEntityType;
+import net.minecraft.datafixer.*;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroups;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.util.*;
 import org.slf4j.Logger;
 
 import java.util.ArrayList;
@@ -39,10 +39,6 @@ public class PrideFurnaces implements ModInitializer {
     private static void registerItem(String name, Item item) {
         Registry.register(Registries.ITEM, new Identifier(MOD_ID, name), item);
     }
-    
-    private static <T extends BlockEntity> BlockEntityType<T> registerBlockEntity(String id, FabricBlockEntityTypeBuilder.Factory<T> factory, Block... blocks) {
-        return Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(MOD_ID, id), FabricBlockEntityTypeBuilder.create(factory, blocks).build());
-    }
 
     @Override
     public void onInitialize() {
@@ -50,15 +46,16 @@ public class PrideFurnaces implements ModInitializer {
     
         for(String pride : STUFF_TO_BE_PROUD_OF) {
             String blockID = pride + "_furnace";
-            Block block = new PrideFurnaceBlock(FabricBlockSettings.copyOf(Blocks.FURNACE));
+            Block block = new PrideFurnaceBlock(AbstractBlock.Settings.copy(Blocks.FURNACE));
             registerBlock(blockID, block);
-            registerItem(blockID, new BlockItem(block, new FabricItemSettings()));
+            registerItem(blockID, new BlockItem(block, new Item.Settings()));
             prideFurnaceBlocks.add(block);
         }
         
         Block[] blocks = prideFurnaceBlocks.toArray(new Block[0]);
-        PRIDE_FURNACE_BLOCK_ENTITY_TYPE = registerBlockEntity("pride_furnace", PrideFurnaceBlockEntity::new, blocks);
-    
+        PRIDE_FURNACE_BLOCK_ENTITY_TYPE = BlockEntityType.Builder.create(PrideFurnaceBlockEntity::new, blocks).build();
+        Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(MOD_ID, "pride_furnace"), PRIDE_FURNACE_BLOCK_ENTITY_TYPE);
+        
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> {
             for(Block block : prideFurnaceBlocks) {
                 entries.add(block);
