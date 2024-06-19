@@ -1,26 +1,16 @@
 package de.dafuqs.pridefurnaces;
 
-import com.mojang.datafixers.types.*;
-import com.mojang.logging.LogUtils;
-import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+import com.mojang.logging.*;
+import net.fabricmc.api.*;
+import net.fabricmc.fabric.api.itemgroup.v1.*;
 import net.minecraft.block.*;
-import net.minecraft.block.entity.AbstractFurnaceBlockEntity;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.datafixer.*;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
+import net.minecraft.block.entity.*;
+import net.minecraft.item.*;
+import net.minecraft.registry.*;
 import net.minecraft.util.*;
-import org.slf4j.Logger;
+import org.slf4j.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class PrideFurnaces implements ModInitializer {
 
@@ -33,11 +23,11 @@ public class PrideFurnaces implements ModInitializer {
     public static BlockEntityType<? extends AbstractFurnaceBlockEntity> PRIDE_FURNACE_BLOCK_ENTITY_TYPE;
     
     private static void registerBlock(String name, Block block) {
-        Registry.register(Registries.BLOCK, new Identifier(MOD_ID, name), block);
+        Registry.register(Registries.BLOCK, Identifier.of(MOD_ID, name), block);
     }
 
     private static void registerItem(String name, Item item) {
-        Registry.register(Registries.ITEM, new Identifier(MOD_ID, name), item);
+        Registry.register(Registries.ITEM, Identifier.of(MOD_ID, name), item);
     }
 
     @Override
@@ -54,7 +44,7 @@ public class PrideFurnaces implements ModInitializer {
         
         Block[] blocks = prideFurnaceBlocks.toArray(new Block[0]);
         PRIDE_FURNACE_BLOCK_ENTITY_TYPE = BlockEntityType.Builder.create(PrideFurnaceBlockEntity::new, blocks).build();
-        Registry.register(Registries.BLOCK_ENTITY_TYPE, new Identifier(MOD_ID, "pride_furnace"), PRIDE_FURNACE_BLOCK_ENTITY_TYPE);
+        Registry.register(Registries.BLOCK_ENTITY_TYPE, Identifier.of(MOD_ID, "pride_furnace"), PRIDE_FURNACE_BLOCK_ENTITY_TYPE);
         
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.FUNCTIONAL).register(entries -> {
             for(Block block : prideFurnaceBlocks) {
