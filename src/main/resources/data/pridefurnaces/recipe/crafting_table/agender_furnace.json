@@ -1,21 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:furnace"
-    },
-    {
-      "item": "minecraft:black_dye"
-    },
-    {
-      "item": "minecraft:light_gray_dye"
-    },
-    {
-      "item": "minecraft:white_dye"
-    },
-    {
-      "item": "minecraft:green_dye"
-    }
+    "minecraft:furnace",
+    "minecraft:black_dye",
+    "minecraft:light_gray_dye",
+    "minecraft:white_dye",
+    "minecraft:green_dye"
   ],
   "result": {
     "id": "pridefurnaces:agender_furnace"

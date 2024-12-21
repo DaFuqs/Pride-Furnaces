@@ -1,24 +1,12 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    {
-      "item": "minecraft:furnace"
-    },
-    {
-      "item": "minecraft:green_dye"
-    },
-    {
-      "item": "minecraft:lime_dye"
-    },
-    {
-      "item": "minecraft:white_dye"
-    },
-    {
-      "item": "minecraft:light_gray_dye"
-    },
-    {
-      "item": "minecraft:black_dye"
-    }
+    "minecraft:furnace",
+    "minecraft:green_dye",
+    "minecraft:lime_dye",
+    "minecraft:white_dye",
+    "minecraft:light_gray_dye",
+    "minecraft:black_dye"
   ],
   "result": {
     "id": "pridefurnaces:aro_furnace"
