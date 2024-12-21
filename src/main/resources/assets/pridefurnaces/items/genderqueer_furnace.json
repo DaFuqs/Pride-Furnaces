@@ -1,3 +1,6 @@
 {
-  "parent": "pridefurnaces:block/genderqueer_furnace"
+  "model": {
+    "type": "minecraft:model",
+    "model": "pridefurnaces:block/genderqueer_furnace"
+  }
 }

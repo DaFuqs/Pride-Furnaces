@@ -1,3 +1,6 @@
 {
-  "parent": "pridefurnaces:block/agender_furnace"
+  "model": {
+    "type": "minecraft:model",
+    "model": "pridefurnaces:block/agender_furnace"
+  }
 }

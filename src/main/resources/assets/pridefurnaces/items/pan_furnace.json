@@ -1,3 +1,6 @@
 {
-  "parent": "pridefurnaces:block/pan_furnace"
+  "model": {
+    "type": "minecraft:model",
+    "model": "pridefurnaces:block/pan_furnace"
+  }
 }

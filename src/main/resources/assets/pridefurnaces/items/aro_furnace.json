@@ -1,3 +1,6 @@
 {
-  "parent": "pridefurnaces:block/aro_furnace"
+  "model": {
+    "type": "minecraft:model",
+    "model": "pridefurnaces:block/aro_furnace"
+  }
 }
