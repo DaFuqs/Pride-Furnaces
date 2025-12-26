@@ -14,7 +14,7 @@ public class PrideFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
     private static final Component DEFAULT_NAME = Component.translatable("container.furnace");
     
     public PrideFurnaceBlockEntity(BlockPos pos, BlockState state) {
-        super(PrideFurnaces.PRIDE_FURNACE_BLOCK_ENTITY_TYPE, pos, state, RecipeType.SMELTING);
+        super(PrideFurnaces.PRIDE_FURNACE_BLOCK_ENTITY_TYPE.get(), pos, state, RecipeType.SMELTING);
     }
     
     @Override

@@ -30,7 +30,7 @@ public class PrideFurnaceBlock extends FurnaceBlock {
     
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(@NonNull Level world, @NonNull BlockState state, @NonNull BlockEntityType<T> type) {
-        return createFurnaceTicker(world, type, PrideFurnaces.PRIDE_FURNACE_BLOCK_ENTITY_TYPE);
+        return createFurnaceTicker(world, type, PrideFurnaces.PRIDE_FURNACE_BLOCK_ENTITY_TYPE.get());
     }
     
 }
