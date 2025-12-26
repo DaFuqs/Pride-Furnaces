@@ -1,31 +1,33 @@
 package de.dafuqs.pridefurnaces;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.AbstractFurnaceBlockEntity;
-import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.recipe.RecipeType;
-import net.minecraft.screen.FurnaceScreenHandler;
-import net.minecraft.screen.ScreenHandler;
-import net.minecraft.text.Text;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.core.*;
+import net.minecraft.network.chat.*;
+import net.minecraft.world.entity.player.*;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.block.entity.*;
+import net.minecraft.world.level.block.state.*;
+import org.jspecify.annotations.*;
 
 public class PrideFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
+    
+    private static final Component DEFAULT_NAME = Component.translatable("container.furnace");
     
     public PrideFurnaceBlockEntity(BlockPos pos, BlockState state) {
         super(PrideFurnaces.PRIDE_FURNACE_BLOCK_ENTITY_TYPE, pos, state, RecipeType.SMELTING);
     }
     
     @Override
-    protected Text getContainerName() {
-        if(world != null) {
-            return world.getBlockState(pos).getBlock().getName();
+    protected @NonNull Component getDefaultName() {
+        if (level != null) {
+            return level.getBlockState(worldPosition).getBlock().getName();
         }
-        return null;
+        return DEFAULT_NAME; // fallback
     }
     
     @Override
-    protected ScreenHandler createScreenHandler(int syncId, PlayerInventory playerInventory) {
-        return new FurnaceScreenHandler(syncId, playerInventory, this, this.propertyDelegate);
+    protected @NonNull AbstractContainerMenu createMenu(int syncId, @NonNull Inventory playerInventory) {
+        return new FurnaceMenu(syncId, playerInventory, this, this.dataAccess);
     }
     
 }
