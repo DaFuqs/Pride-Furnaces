@@ -1,19 +1,26 @@
 package de.dafuqs.pridefurnaces;
 
-import com.mojang.logging.*;
-import net.fabricmc.api.*;
-import net.fabricmc.fabric.api.itemgroup.v1.*;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.*;
-import net.minecraft.core.*;
-import net.minecraft.core.registries.*;
-import net.minecraft.resources.*;
-import net.minecraft.world.item.*;
-import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.entity.*;
-import net.minecraft.world.level.block.state.*;
-import org.slf4j.*;
+import com.mojang.logging.LogUtils;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import org.slf4j.Logger;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PrideFurnaces implements ModInitializer {
 
@@ -49,8 +56,8 @@ public class PrideFurnaces implements ModInitializer {
         
         PRIDE_FURNACE_BLOCK_ENTITY_TYPE = FabricBlockEntityTypeBuilder.create(PrideFurnaceBlockEntity::new, blocks).build();
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, Identifier.fromNamespaceAndPath(MOD_ID, "pride_furnace"), PRIDE_FURNACE_BLOCK_ENTITY_TYPE);
-        
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
             for(Block block : prideFurnaceBlocks) {
                 entries.accept(block);
             }
