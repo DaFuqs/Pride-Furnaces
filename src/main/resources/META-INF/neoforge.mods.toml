@@ -7,7 +7,7 @@ modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
 authors = "${mod_authors}"
-logoFile = "assets/pridefurnaces/textures/block/ace_furnace_front.png"
+iconFile = "assets/pridefurnaces/textures/block/ace_furnace_front.png"
 description = '''${mod_description}'''
 
 [[dependencies."${mod_id}"]]
